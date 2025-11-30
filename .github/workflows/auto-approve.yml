@@ -6,10 +6,11 @@ on:
 
 jobs:
   auto-approve:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     permissions:
       pull-requests: write
-    if: github.actor == 'renovate[bot]' || contains(github.event.pull_request.labels.*.name, '👍 ship!')
+    if: github.actor == 'renovate[bot]' || 
+      contains(github.event.pull_request.labels.*.name, '👍 ship!')
     steps:
       - name: Approve
         run: |
@@ -25,4 +26,5 @@ jobs:
           fi
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_REPO: ${{ github.repository_owner }}/${{ github.event.repository.name }}
+          GH_REPO: ${{ github.repository_owner }}/${{ 
+            github.event.repository.name }}
